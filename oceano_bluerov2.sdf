@@ -1,0 +1,648 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.11">
+  <world name="ocean">
+    <scene>
+      <grid>false</grid>
+    </scene>
+    <physics name="10ms" type="ode">
+      <max_step_size>0.01</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu">
+    </plugin>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-buoyancy-system" name="gz::sim::systems::Buoyancy">
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>0</above_depth>
+          <density>1</density>
+        </density_change>
+      </graded_buoyancy>
+    </plugin>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="water_plane">
+      <static>true</static>
+      <link name="link">
+        <visual name="water_plane">
+          <geometry>
+            <plane>
+              <size>100 100</size>
+              <normal>0 0 1</normal>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0 0 1 0.5</ambient>
+            <diffuse>0 0 1 0.5</diffuse>
+            <specular>0 0 1 0.5</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bluerov2">
+      <pose>0 0 -0.4 0 0 0</pose>
+      <link name="bluerov2/base_link">
+        <inertial>
+          <pose>0 0 -0.116178631882836 0 0 0</pose>
+          <mass>14.800000000000001</mass>
+          <inertia>
+            <ixx>5.2538999999999998</ixx>
+            <ixy>0.0144</ixy>
+            <ixz>0.33410000000000001</ixz>
+            <iyy>7.9420000000000002</iyy>
+            <iyz>0.025999999999999999</iyz>
+            <izz>6.9123000000000001</izz>
+          </inertia>
+        </inertial>
+        <collision name="bluerov2/base_link_collision">
+          <pose>0 0 -0.029044657970709001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.46471452753134401 0.29044657970708998 0.116178631882836</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="bluerov2/base_link_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>C:/BlueROV2/bluerov2_description/meshes/bluerov2_noprop.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="bluerov2/base_link_fixed_joint_lump__bluerov2/sonar_visual_1">
+          <pose>0.13500000000000001 -0.108 0.096000000000000002 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>0.01 0.01 0.01</scale>
+              <uri>C:/BlueROV2/bluerov2_description/meshes/ping360_sonar.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <sensor name="imu_imu" type="imu">
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <visualize>true</visualize>
+          <topic>bluerov2/imu</topic>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.0089999999999999993</stddev>
+                  <bias_mean>0.00075000000000000002</bias_mean>
+                  <bias_stddev>0.0050000000000000001</bias_stddev>
+                  <dynamic_bias_stddev>2.0000000000000002e-05</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>400</dynamic_bias_correlation_time>
+                  <precision>0.00025000000000000001</precision>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.0089999999999999993</stddev>
+                  <bias_mean>0.00075000000000000002</bias_mean>
+                  <bias_stddev>0.0050000000000000001</bias_stddev>
+                  <dynamic_bias_stddev>2.0000000000000002e-05</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>400</dynamic_bias_correlation_time>
+                  <precision>0.00025000000000000001</precision>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.0089999999999999993</stddev>
+                  <bias_mean>0.00075000000000000002</bias_mean>
+                  <bias_stddev>0.0050000000000000001</bias_stddev>
+                  <dynamic_bias_stddev>2.0000000000000002e-05</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>400</dynamic_bias_correlation_time>
+                  <precision>0.00025000000000000001</precision>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.021000000000000001</stddev>
+                  <bias_mean>0.050000000000000003</bias_mean>
+                  <bias_stddev>0.0074999999999999997</bias_stddev>
+                  <dynamic_bias_stddev>0.00037500000000000001</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>175</dynamic_bias_correlation_time>
+                  <precision>0.0050000000000000001</precision>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.021000000000000001</stddev>
+                  <bias_mean>0.050000000000000003</bias_mean>
+                  <bias_stddev>0.0074999999999999997</bias_stddev>
+                  <dynamic_bias_stddev>0.00037500000000000001</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>175</dynamic_bias_correlation_time>
+                  <precision>0.0050000000000000001</precision>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0</mean>
+                  <stddev>0.021000000000000001</stddev>
+                  <bias_mean>0.050000000000000003</bias_mean>
+                  <bias_stddev>0.0074999999999999997</bias_stddev>
+                  <dynamic_bias_stddev>0.00037500000000000001</dynamic_bias_stddev>
+                  <dynamic_bias_correlation_time>175</dynamic_bias_correlation_time>
+                  <precision>0.0050000000000000001</precision>
+                </noise>
+              </z>
+            </linear_acceleration>
+            <orientation_reference_frame>
+              <localization>ENU</localization>
+            </orientation_reference_frame>
+          </imu>
+          <pose>0.058000000000000003 -0.021000000000000001 0.017999999999999999 0 0 0</pose>
+          <gz_frame_id>bluerov2/imu</gz_frame_id>
+        </sensor>
+        <sensor name="ping360_sonar" type="gpu_ray">
+          <update_rate>5</update_rate>
+          <topic>bluerov2/sonar</topic>
+          <visualize>true</visualize>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>6.2831900000000003</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>10</samples>
+                <resolution>1</resolution>
+                <min_angle>-0.10000000000000001</min_angle>
+                <max_angle>0.10000000000000001</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.10000000000000001</min>
+              <max>20</max>
+              <resolution>0.014999999999999999</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </ray>
+          <pose>0.13500000000000001 -0.108 0.11799999999999999 0 0 0</pose>
+          <gz_frame_id>bluerov2/sonar</gz_frame_id>
+        </sensor>
+      </link>
+      <joint name="thruster1" type="revolute">
+        <pose relative_to="bluerov2/base_link">0.13550000000000001 -0.10000000000000001 -0.072499999999999995 0 0 -2.3561944902</pose>
+        <parent>bluerov2/base_link</parent>
+        <child>bluerov2/thruster1</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="bluerov2/thruster1">
+        <pose relative_to="thruster1">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0.017500000000000002 0 0 0 0 0</pose>
+          <mass>0.070000000000000007</mass>
+          <inertia>
+            <ixx>8.7500000000000013e-05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>5.0895833333333342e-05</iyy>
+            <iyz>0</iyz>
+            <izz>5.0895833333333342e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="bluerov2/thruster1_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>C:/BlueROV2/bluerov2_description/meshes/bluerov2_propcw.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+      <joint name="thruster2" type="revolute">
+        <pose relative_to="bluerov2/base_link">0.13550000000000001 0.10000000000000001 -0.072499999999999995 0 0 2.3561944902</pose>
+        <parent>bluerov2/base_link</parent>
+        <child>bluerov2/thruster2</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="bluerov2/thruster2">
+        <pose relative_to="thruster2">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0.017500000000000002 0 0 0 0 0</pose>
+          <mass>0.070000000000000007</mass>
+          <inertia>
+            <ixx>8.7500000000000013e-05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>5.0895833333333342e-05</iyy>
+            <iyz>0</iyz>
+            <izz>5.0895833333333342e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="bluerov2/thruster2_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>C:/BlueROV2/bluerov2_description/meshes/bluerov2_propcw.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+      <joint name="thruster3" type="revolute">
+        <pose relative_to="bluerov2/base_link">-0.14749999999999999 -0.10000000000000001 -0.072499999999999995 0 0 -0.78539816340000002</pose>
+        <parent>bluerov2/base_link</parent>
+        <child>bluerov2/thruster3</child>
+        <axis>
+          <xyz>-1 0 0</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="bluerov2/thruster3">
+        <pose relative_to="thruster3">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0.017500000000000002 0 0 0 0 0</pose>
+          <mass>0.070000000000000007</mass>
+          <inertia>
+            <ixx>8.7500000000000013e-05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>5.0895833333333342e-05</iyy>
+            <iyz>0</iyz>
+            <izz>5.0895833333333342e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="bluerov2/thruster3_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>C:/BlueROV2/bluerov2_description/meshes/bluerov2_propccw.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+      <joint name="thruster4" type="revolute">
+        <pose relative_to="bluerov2/base_link">-0.14749999999999999 0.10000000000000001 -0.072499999999999995 0 0 0.78539816340000002</pose>
+        <parent>bluerov2/base_link</parent>
+        <child>bluerov2/thruster4</child>
+        <axis>
+          <xyz>-1 0 0</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="bluerov2/thruster4">
+        <pose relative_to="thruster4">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0.017500000000000002 0 0 0 0 0</pose>
+          <mass>0.070000000000000007</mass>
+          <inertia>
+            <ixx>8.7500000000000013e-05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>5.0895833333333342e-05</iyy>
+            <iyz>0</iyz>
+            <izz>5.0895833333333342e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="bluerov2/thruster4_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>C:/BlueROV2/bluerov2_description/meshes/bluerov2_propccw.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+      <joint name="thruster5" type="revolute">
+        <pose relative_to="bluerov2/base_link">0.0025000000000000001 -0.1105 -0.0050000000000000001 0 -1.5707963267948966 0</pose>
+        <parent>bluerov2/base_link</parent>
+        <child>bluerov2/thruster5</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="bluerov2/thruster5">
+        <pose relative_to="thruster5">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0.017500000000000002 0 0 0 0 0</pose>
+          <mass>0.070000000000000007</mass>
+          <inertia>
+            <ixx>8.7500000000000013e-05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>5.0895833333333342e-05</iyy>
+            <iyz>0</iyz>
+            <izz>5.0895833333333342e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="bluerov2/thruster5_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>C:/BlueROV2/bluerov2_description/meshes/bluerov2_propcw.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+      <joint name="thruster6" type="revolute">
+        <pose relative_to="bluerov2/base_link">0.0025000000000000001 0.1105 -0.0050000000000000001 0 -1.5707963267948966 0</pose>
+        <parent>bluerov2/base_link</parent>
+        <child>bluerov2/thruster6</child>
+        <axis>
+          <xyz>-1 0 0</xyz>
+          <limit>
+            <lower>-inf</lower>
+            <upper>inf</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="bluerov2/thruster6">
+        <pose relative_to="thruster6">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0.017500000000000002 0 0 0 0 0</pose>
+          <mass>0.070000000000000007</mass>
+          <inertia>
+            <ixx>8.7500000000000013e-05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>5.0895833333333342e-05</iyy>
+            <iyz>0</iyz>
+            <izz>5.0895833333333342e-05</izz>
+          </inertia>
+        </inertial>
+        <visual name="bluerov2/thruster6_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>C:/BlueROV2/bluerov2_description/meshes/bluerov2_propccw.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+      <joint name="tilt" type="revolute">
+        <pose relative_to="bluerov2/base_link">0.17000000000000001 0 0 0 0 0</pose>
+        <parent>bluerov2/base_link</parent>
+        <child>bluerov2/camera</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1.0471975511965981</lower>
+            <upper>1.0471975511965981</upper>
+            <effort>100</effort>
+            <velocity>5</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.80000000000000004</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="bluerov2/camera">
+        <pose relative_to="tilt">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.014999999999999999</mass>
+          <inertia>
+            <ixx>0.001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.001</iyy>
+            <iyz>0</iyz>
+            <izz>0.001</izz>
+          </inertia>
+        </inertial>
+        <sensor name="camera" type="camera">
+          <camera>
+            <optical_frame_id>bluerov2/camera_optical</optical_frame_id>
+            <horizontal_fov>1.0469999999999999</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>400</height>
+            </image>
+            <clip>
+              <near>0.10000000000000001</near>
+              <far>100</far>
+            </clip>
+          </camera>
+          <always_on>true</always_on>
+          <update_rate>20</update_rate>
+          <visualize>true</visualize>
+          <topic>bluerov2/image</topic>
+          <enable_metrics>false</enable_metrics>
+        </sensor>
+      </link>
+      <plugin name="gz::sim::systems::Hydrodynamics" filename="gz-sim-hydrodynamics-system">
+        <link_name>bluerov2/base_link</link_name>
+        <xDotU>-5.5</xDotU>
+        <yDotV>-12.7</yDotV>
+        <zDotW>-14.57</zDotW>
+        <kDotP>-0.12</kDotP>
+        <mDotQ>-0.12</mDotQ>
+        <nDotR>-0.12</nDotR>
+        <xU>-25.15</xU>
+        <yV>-7.364</yV>
+        <zW>-17.955</zW>
+        <kP>-10.888</kP>
+        <mQ>-20.761</mQ>
+        <nR>-3.744</nR>
+        <xUabsU>-17.77</xUabsU>
+        <yVabsV>-125.9</yVabsV>
+        <zWabsW>-72.36</zWabsW>
+        <kPabsP>-0.1246</kPabsP>
+        <mQabsQ>-0.1246</mQabsQ>
+        <nRabsR>-0.1857</nRabsR>
+      </plugin>
+      <plugin name="gz::sim::systems::Thruster" filename="gz-sim-thruster-system">
+        <namespace>bluerov2</namespace>
+        <joint_name>thruster1</joint_name>
+        <topic>thruster1/cmd</topic>
+        <thrust_coefficient>0.011</thrust_coefficient>
+        <fluid_density>1000</fluid_density>
+        <propeller_diameter>0.1</propeller_diameter>
+        <velocity_control>true</velocity_control>
+        <use_angvel_cmd>false</use_angvel_cmd>
+        <max_thrust_cmd>40</max_thrust_cmd>
+        <min_thrust_cmd>-40</min_thrust_cmd>
+      </plugin>
+      <plugin name="gz::sim::systems::Thruster" filename="gz-sim-thruster-system">
+        <namespace>bluerov2</namespace>
+        <joint_name>thruster2</joint_name>
+        <topic>thruster2/cmd</topic>
+        <thrust_coefficient>0.011</thrust_coefficient>
+        <fluid_density>1000</fluid_density>
+        <propeller_diameter>0.1</propeller_diameter>
+        <velocity_control>true</velocity_control>
+        <use_angvel_cmd>false</use_angvel_cmd>
+        <max_thrust_cmd>40</max_thrust_cmd>
+        <min_thrust_cmd>-40</min_thrust_cmd>
+      </plugin>
+      <plugin name="gz::sim::systems::Thruster" filename="gz-sim-thruster-system">
+        <namespace>bluerov2</namespace>
+        <joint_name>thruster3</joint_name>
+        <topic>thruster3/cmd</topic>
+        <thrust_coefficient>0.011</thrust_coefficient>
+        <fluid_density>1000</fluid_density>
+        <propeller_diameter>0.1</propeller_diameter>
+        <velocity_control>true</velocity_control>
+        <use_angvel_cmd>false</use_angvel_cmd>
+        <max_thrust_cmd>40</max_thrust_cmd>
+        <min_thrust_cmd>-40</min_thrust_cmd>
+      </plugin>
+      <plugin name="gz::sim::systems::Thruster" filename="gz-sim-thruster-system">
+        <namespace>bluerov2</namespace>
+        <joint_name>thruster4</joint_name>
+        <topic>thruster4/cmd</topic>
+        <thrust_coefficient>0.011</thrust_coefficient>
+        <fluid_density>1000</fluid_density>
+        <propeller_diameter>0.1</propeller_diameter>
+        <velocity_control>true</velocity_control>
+        <use_angvel_cmd>false</use_angvel_cmd>
+        <max_thrust_cmd>40</max_thrust_cmd>
+        <min_thrust_cmd>-40</min_thrust_cmd>
+      </plugin>
+      <plugin name="gz::sim::systems::Thruster" filename="gz-sim-thruster-system">
+        <namespace>bluerov2</namespace>
+        <joint_name>thruster5</joint_name>
+        <topic>thruster5/cmd</topic>
+        <thrust_coefficient>0.011</thrust_coefficient>
+        <fluid_density>1000</fluid_density>
+        <propeller_diameter>0.1</propeller_diameter>
+        <velocity_control>true</velocity_control>
+        <use_angvel_cmd>false</use_angvel_cmd>
+        <max_thrust_cmd>40</max_thrust_cmd>
+        <min_thrust_cmd>-40</min_thrust_cmd>
+      </plugin>
+      <plugin name="gz::sim::systems::Thruster" filename="gz-sim-thruster-system">
+        <namespace>bluerov2</namespace>
+        <joint_name>thruster6</joint_name>
+        <topic>thruster6/cmd</topic>
+        <thrust_coefficient>0.011</thrust_coefficient>
+        <fluid_density>1000</fluid_density>
+        <propeller_diameter>0.1</propeller_diameter>
+        <velocity_control>true</velocity_control>
+        <use_angvel_cmd>false</use_angvel_cmd>
+        <max_thrust_cmd>40</max_thrust_cmd>
+        <min_thrust_cmd>-40</min_thrust_cmd>
+      </plugin>
+      <plugin name="gz::sim::systems::JointPositionController" filename="gz-sim-joint-position-controller-system">
+        <joint_name>tilt</joint_name>
+        <p_gain>10.</p_gain>
+        <i_gain>0.2</i_gain>
+        <d_gain>0.1</d_gain>
+        <i_max>10</i_max>
+        <i_min>-10</i_min>
+      </plugin>
+      <plugin name="gz::sim::systems::JointStatePublisher" filename="gz-sim-joint-state-publisher-system" />
+      <plugin name="gz::sim::systems::OdometryPublisher" filename="gz-sim-odometry-publisher-system">
+        <odom_frame>world</odom_frame>
+        <dimensions>3</dimensions>
+        <robot_base_frame>bluerov2/base_link</robot_base_frame>
+        <odom_publish_frequency>20</odom_publish_frequency>
+      </plugin>
+      <plugin name="gz::sim::systems::PosePublisher" filename="gz-sim-pose-publisher-system">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_collision_pose>false</publish_collision_pose>
+        <publish_visual_pose>false</publish_visual_pose>
+        <publish_nested_model_pose>true</publish_nested_model_pose>
+      </plugin>
+      <frame name="imu" attached_to="bluerov2/base_link">
+        <pose>0.058000000000000003 -0.021000000000000001 0.017999999999999999 0 0 0</pose>
+      </frame>
+      <frame name="bluerov2/imu" attached_to="imu">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="sonar" attached_to="bluerov2/base_link">
+        <pose>0.13500000000000001 -0.108 0.11799999999999999 0 0 0</pose>
+      </frame>
+      <frame name="bluerov2/sonar" attached_to="sonar">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="camera_optical" attached_to="bluerov2/camera">
+        <pose>0 0 0 -1.570796326794897 0 -1.570796326794897</pose>
+      </frame>
+      <frame name="bluerov2/camera_optical" attached_to="camera_optical">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+    </model>
+  </world>
+</sdf>

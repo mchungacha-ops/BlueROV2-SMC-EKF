@@ -1,0 +1,26 @@
+BLUE ROV2 - AMBIENTE SUBMARINO + TRAYECTORIA
+
+Archivos:
+- oceano_bluerov2_visual.sdf: mundo submarino visual (fondo azul, iluminacion, suelo y rocas decorativas).
+- control_bluerov2_trayectoria.py: controlador SMC + EKF con marcador LINE_STRIP cian en Gazebo.
+
+IMPORTANTE:
+- Copia ambos archivos a C:\Gazebo_ROV.
+- Conserva tus archivos originales; estos son copias nuevas.
+- Mantén la carpeta C:\BlueROV2 y el archivo bluerov2_windows.urdf como ya los tienes.
+
+Para aplicar los cambios, reinicia los procesos actuales en las MISMAS tres terminales:
+1) En terminal del servidor: Ctrl+C y luego:
+   cd C:\Gazebo_ROV
+   pixi run gz sim -v4 -s oceano_bluerov2_visual.sdf
+
+2) En terminal de la interfaz Gazebo: Ctrl+C y luego:
+   cd C:\Gazebo_ROV
+   pixi run gz sim -v4 -g
+
+3) En terminal del controlador, espera a que el ROV aparezca y pulsa PLAY en Gazebo. Luego ejecuta:
+   cd C:\Gazebo_ROV
+   pixi run python control_bluerov2_trayectoria.py
+
+No ejecutes el controlador antes de que Gazebo esté abierto y en PLAY.
+La línea de trayectoria es visual y se publica en /marker. Si el plugin de marcadores no está disponible, el SMC sigue ejecutándose y el script lo indicará.

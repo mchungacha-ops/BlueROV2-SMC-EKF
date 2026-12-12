@@ -1,0 +1,20 @@
+[workspace]
+channels = ['conda-forge']
+name = "Gazebo_ROV"
+platforms = [{ subdir = "win-64", cuda = "12.2" }]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+gz-sim = "8.*"
+gz-transport13-python = ">=13.7.1,<14"
+gz-msgs10-python = ">=10.4.0,<11"
+numpy = ">=2.5.5,<3"
+
+[target.win-64.activation.env]
+QT_QPA_PLATFORM_PLUGIN_PATH = "%CONDA_PREFIX%\\Library\\lib\\qt6\\plugins\\platforms"
+QML2_IMPORT_PATH = "%CONDA_PREFIX%\\Library\\lib\\qt6\\qml"
+
+[pypi-dependencies]
+xacro = ">=2.2.0, <3"
