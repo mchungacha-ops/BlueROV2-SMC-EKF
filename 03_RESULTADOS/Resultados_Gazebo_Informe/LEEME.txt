@@ -1,0 +1,14 @@
+RESULTADOS DE GAZEBO — BlueROV2 / SMC + EKF aumentado (4DOF)
+Fuente: control_20261211_200017.csv, ejecución del 11/12/2026 con control_bluerov2_v3.py.
+1494 muestras; primera fila t=0.30 s y última t=75.00 s; sin valores ausentes.
+Mediana del intervalo de odometría 0.05 s; dos intervalos >75 ms (0.30 y 0.10 s).
+RMSE por muestras, no ponderado por tiempo. Errores de yaw envueltos a [-pi,pi).
+RMSE espacial XYZ: 0.12351 m; máximo: 0.23468 m; error espacial final: 0.00323 m.
+Máximo roll: 0.318 grados; máximo pitch: 3.262 grados.
+Las fuerzas registradas son comandos, no mediciones de fuerza efectiva.
+Los estados de referencia para evaluar el EKF son la odometría de Gazebo; el controlador agrega ruido artificial a posición/yaw. No hay validación con sensores físicos.
+Las perturbaciones son estimaciones del EKF de discrepancias dinámicas; no existe en el CSV una perturbación real conocida para calcular su RMSE.
+Comparación con los RMSE de Simulink reportados por el equipo; condiciones y modelo no idénticos. No es una comparación experimental controlada.
+Comunicación directa Gazebo Transport, no ROS 2. Sin ensayo físico.
+Figuras PNG generadas con los datos originales, sin suavizado ni reconstrucción de muestras faltantes.
+Reproducción: python graficar_resultados.py (requiere numpy, pandas, matplotlib).
